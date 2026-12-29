@@ -130,7 +130,7 @@ local function open_config()
 
         actions.close(prompt_bufnr)
 
-        local path = vim.fn.expand("~/dev/" .. selection.value)
+        local path = vim.fn.expand("~/.config/" .. selection.value)
         vim.cmd.cd(vim.fn.fnameescape(path))
         vim.cmd("Neotree reveal")
       end
