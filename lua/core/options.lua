@@ -3,13 +3,13 @@ local opt = vim.opt
 local font = {
   "Iosevka Nerd Font:h12",
   "CaskaydiaMono Nerd Font:h12",
-  "JetBrainsMono Nerd Font:h12",
+  "JetBrainsMono Nerd Font:h11",
   "Ubuntu Mono:h14",
   "monospace:h13",
   "terminus:h12"
 }
 
-opt.guifont = font[1]
+opt.guifont = font[3]
 opt.number = true
 opt.relativenumber = true
 opt.signcolumn = "yes"
@@ -51,7 +51,7 @@ opt.timeoutlen = 400
 opt.completeopt = { "menu", "menuone", "noselect" }
 opt.hidden = true
 
-opt.guicursor = "a:block"
+--opt.guicursor = "a:block"
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "

@@ -26,6 +26,7 @@ return {
 			dashboard.button("p", "  Open Project", "<cmd>OpenProject<CR>"),
 			dashboard.button("c", "  Neovim Config", "<cmd>Neotree dir=~/.config/nvim/<CR>"),
 			dashboard.button("l", "󰒲  Lazy.nvim", "<cmd>Lazy<CR>"),
+      dashboard.button("s", " System config", "<cmd>OpenConfig<CR>"),
 			dashboard.button("q", "󰅚  Quit", "<cmd>qa<CR>"),
 		}
 

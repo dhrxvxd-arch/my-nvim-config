@@ -1,60 +1,4 @@
 
-function ColorMyPencils()
-  vim.cmd.colorscheme("rose-pine-moon")
-
-  local bg = vim.g.neovide and "#1d2021" or "none"
-
-  local groups = {
-    "Normal",
-    "NormalNC",
-    "NormalFloat",
-    "FloatBorder",
-    "FloatTitle",
-    "SignColumn",
-    "EndOfBuffer",
-    "LineNr",
-    "FoldColumn",
-    "StatusLine",
-    "StatusLineNC",
-    "WinBar",
-    "WinBarNC",
-    "TabLine",
-    "TabLineFill",
-    "TabLineSel",
-    "WinSeparator",
-    "MsgArea",
-    "Pmenu",
-    "PmenuSbar",
-    "PmenuThumb",
-    "NeoTreeNormal",
-    "NeoTreeNormalNC",
-    "TelescopeNormal",
-    "TelescopeBorder",
-    "NoiceCmdline",
-    "NoiceCmdlinePopup",
-    "NotifyBackground",
-  }
-
-  for _, group in ipairs(groups) do
-    vim.api.nvim_set_hl(0, group, { bg = bg })
-  end
-
-  vim.opt.cursorline = true
-
-  vim.api.nvim_set_hl(0, "CursorLine", {
-    bg = vim.g.neovide and "#26233a" or "#363347",
-  })
-
-  vim.api.nvim_set_hl(0, "CursorLineNr", {
-    link = "LineNr",
-  })
-
-  if vim.g.neovide then
-    vim.g.neovide_opacity = 1.0
-    vim.g.neovide_normal_opacity = 1.0
-  end
-end
-
 local state = {
   terminal = {
     buf = -1,
@@ -163,8 +107,46 @@ local function open_project()
   })
 end
 
+local function open_config()
+  require("telescope.builtin").find_files({
+    prompt_title = "Open Project",
+    cwd = vim.fn.expand("~/.config/"),
+    find_command = {
+      "find",
+      ".",
+      "-mindepth", "1",
+      "-maxdepth", "1",
+      "-type", "d",
+    },
+    attach_mappings = function(prompt_bufnr, map)
+      local actions = require("telescope.actions")
+      local action_state = require("telescope.actions.state")
+
+      local function select_dir()
+        local selection = action_state.get_selected_entry()
+        if not selection then
+          return
+        end
+
+        actions.close(prompt_bufnr)
+
+        local path = vim.fn.expand("~/dev/" .. selection.value)
+        vim.cmd.cd(vim.fn.fnameescape(path))
+        vim.cmd("Neotree reveal")
+      end
+
+      map("i", "<CR>", select_dir)
+      map("n", "<CR>", select_dir)
+
+      return true
+    end,
+  })
+end
+
 vim.api.nvim_create_user_command("OpenProject", open_project, {
 	desc = "Find and open project file" })
+vim.api.nvim_create_user_command("OpenConfig", open_config, {
+	desc = "Find and open system config" })
 vim.api.nvim_create_user_command("FloaTerminal", toggle_terminal, {
 	desc = "Toggle floating terminal" })
 vim.api.nvim_create_user_command("ScratchPad", toggle_scratchpad, {

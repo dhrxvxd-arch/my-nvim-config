@@ -1,4 +1,3 @@
-
 return {
   "nvim-lualine/lualine.nvim",
   dependencies = { "echasnovski/mini.icons" },
@@ -29,6 +28,41 @@ return {
         lualine_z = { "location" },
       },
     })
+
+    local function make_transparent()
+      local normal = vim.api.nvim_get_hl(0, {
+        name = "Normal",
+        link = false,
+      })
+
+      for _, group in ipairs(vim.fn.getcompletion("lualine_", "highlight")) do
+        local hl = vim.api.nvim_get_hl(0, {
+          name = group,
+          link = false,
+        })
+
+        vim.api.nvim_set_hl(0, group, {
+          fg = normal.fg,
+          bg = "none",
+          sp = hl.sp,
+          bold = hl.bold,
+          italic = hl.italic,
+          underline = hl.underline,
+          undercurl = hl.undercurl,
+          strikethrough = hl.strikethrough,
+          reverse = hl.reverse,
+          standout = hl.standout,
+          nocombine = hl.nocombine,
+        })
+      end
+    end
+
+    make_transparent()
+
+    vim.api.nvim_create_autocmd("ColorScheme", {
+      callback = function()
+        vim.schedule(make_transparent)
+      end,
+    })
   end,
 }
-
